@@ -1,4 +1,4 @@
-import type {UnpickConfig} from "../workers/decompile/Unpick.ts";
+import type {UnpickConfig} from "../unpick/UnpickDefinitions.ts";
 
 export type DownloadQueryResult = {
     jar: string;
