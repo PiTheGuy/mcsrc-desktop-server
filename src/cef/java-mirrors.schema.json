@@ -1,0 +1,351 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/JavaMirrors",
+  "definitions": {
+    "JavaMirrors": {
+      "type": "object",
+      "properties": {
+        "DecompileResult": {
+          "$ref": "#/definitions/DecompileResult"
+        },
+        "JavadocDirectorySource": {
+          "$ref": "#/definitions/JavadocDirectorySource"
+        }
+      },
+      "required": [
+        "DecompileResult",
+        "JavadocDirectorySource"
+      ],
+      "additionalProperties": false
+    },
+    "DecompileResult": {
+      "type": "object",
+      "properties": {
+        "className": {
+          "$ref": "#/definitions/ClassName"
+        },
+        "checksum": {
+          "type": "number"
+        },
+        "jarName": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Token"
+          }
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "java",
+            "bytecode"
+          ]
+        },
+        "version": {
+          "$ref": "#/definitions/Version"
+        }
+      },
+      "required": [
+        "className",
+        "checksum",
+        "jarName",
+        "source",
+        "tokens",
+        "language",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "ClassName": {
+      "type": "string"
+    },
+    "Token": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/MemberToken"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "length": {
+              "type": "number"
+            },
+            "className": {
+              "$ref": "#/definitions/ClassName"
+            },
+            "declaration": {
+              "type": "boolean"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "class",
+                "local"
+              ]
+            }
+          },
+          "required": [
+            "className",
+            "declaration",
+            "length",
+            "start",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/definitions/ParameterToken"
+        }
+      ]
+    },
+    "MemberToken": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "className": {
+          "$ref": "#/definitions/ClassName"
+        },
+        "declaration": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "field",
+            "method"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "descriptor": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "className",
+        "declaration",
+        "descriptor",
+        "length",
+        "name",
+        "start",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "ParameterToken": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "className": {
+          "$ref": "#/definitions/ClassName"
+        },
+        "declaration": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string",
+          "const": "parameter"
+        },
+        "methodName": {
+          "type": "string"
+        },
+        "methodDescriptor": {
+          "type": "string"
+        },
+        "index": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "className",
+        "declaration",
+        "index",
+        "length",
+        "methodDescriptor",
+        "methodName",
+        "name",
+        "start",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "Version": {
+      "type": "string",
+      "enum": [
+        "1.11.2",
+        "1.12.0"
+      ]
+    },
+    "JavadocDirectorySource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "directory"
+        },
+        "handle": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "directory"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "files": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        "unpickDirectory": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "directory"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "unpick": {
+          "$ref": "#/definitions/UnpickConfig"
+        },
+        "runtimeLibraries": {
+          "$ref": "#/definitions/RuntimeLibrariesConfig"
+        },
+        "fullPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "handle",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "UnpickConfig": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UnpickDefinition"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "definitions"
+      ],
+      "additionalProperties": false
+    },
+    "UnpickDefinition": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "RuntimeLibrariesConfig": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "size": {
+                "type": "number"
+              },
+              "type": {
+                "type": "string"
+              },
+              "lastModified": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "webkitRelativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "lastModified",
+              "name",
+              "size",
+              "type",
+              "webkitRelativePath"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
