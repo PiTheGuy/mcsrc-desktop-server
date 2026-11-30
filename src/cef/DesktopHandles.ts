@@ -1,11 +1,7 @@
 import {QueryErrorCode, QueryFailedError, sendCefQuery} from "./cef.ts";
+import type {DirectoryContents, DirectoryEntry} from "./QueryResults.ts";
 
 type DesktopHandle = FileSystemDirectoryHandle | FileSystemFileHandle;
-
-type SerializedDesktopHandle = {
-    kind: "directory" | "file";
-    path: string;
-}
 
 export class DesktopDirectoryHandle implements FileSystemDirectoryHandle {
     readonly kind: "directory";
@@ -117,10 +113,10 @@ export class DesktopDirectoryHandle implements FileSystemDirectoryHandle {
                 type: "file",
                 action: "directory_contents",
                 path: this.path
-            }))
+            })) as DirectoryContents;
             const contents = new Map<string, DesktopHandle>();
-            result.forEach((item: any) => {
-                if (item.type === "file") {
+            result.forEach((item: DirectoryEntry) => {
+                if (item.kind === "file") {
                     contents.set(item.path, new DesktopFileHandle(item.path));
                 } else {
                     contents.set(item.path, new DesktopDirectoryHandle(item.path));
@@ -158,11 +154,11 @@ export class DesktopFileHandle implements FileSystemFileHandle {
         try {
             const parts = this.path.split("/");
             const name = parts[parts.length - 1];
-            const url = await sendCefQuery({
+            const url = JSON.parse(await sendCefQuery({
                 type: "file",
                 action: "read",
                 path: this.path
-            })
+            }))
             const response = await fetch(url);
             const blob = await response.blob();
             return new File([blob], name);

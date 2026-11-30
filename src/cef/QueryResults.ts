@@ -5,8 +5,9 @@ export type DownloadQueryResult = {
     mappings: string;
 }
 
-export type JavadocOpenProjectQueryResult = {
+export type SerializedProject = {
     path: string;
+    unpickPath?: string;
     unpick?: UnpickConfig;
     runtimeLibraries?: SerializedRuntimeLibrary[];
     version: string;
@@ -21,4 +22,11 @@ export type SerializedRuntimeLibrary = {
 export type SerializedMappingFile = {
     path: string;
     content: ArrayBuffer;
+}
+
+export type DirectoryContents = DirectoryEntry[];
+
+export type DirectoryEntry = {
+    path: string;
+    kind: "file" | "directory";
 }

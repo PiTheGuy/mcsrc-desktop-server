@@ -6,7 +6,8 @@ import type { RuntimeLibrariesConfig } from "./RuntimeLibraries";
 import { readUnpickFiles } from "../unpick/UnpickFiles";
 import {sendCefQuery} from "../cef/cef.ts";
 import {alternateFilePicker} from "../logic/Settings.ts";
-import type {JavadocOpenProjectQueryResult} from "../cef/QueryResults.ts";
+import type {SerializedProject} from "../cef/QueryResults.ts";
+import {DesktopDirectoryHandle} from "../cef/DesktopHandles.ts";
 
 export interface AnnotaterConfig {
     /** Path to the Enigma mappings subdirectory, relative to the project root. */
@@ -61,7 +62,7 @@ export async function openAnnotaterProjectOnDesktop() : Promise<{
     source: JavadocDirectorySource,
     version: string;
 } | null> {
-    const result: JavadocOpenProjectQueryResult = JSON.parse(await sendCefQuery({
+    const result: SerializedProject = JSON.parse(await sendCefQuery({
         type: "javadoc",
         action: "open_project",
         alternateFilePicker: alternateFilePicker.value
@@ -83,6 +84,7 @@ export async function openAnnotaterProjectOnDesktop() : Promise<{
     const source = await readDesktopJavadocDirectory(result);
     if (runtimeLibraries) source.runtimeLibraries = runtimeLibraries;
     if (result.unpick) source.unpick = result.unpick;
+    if (result.unpickPath) source.unpickDirectory = new DesktopDirectoryHandle(result.unpickPath);
     return { source: source, version: result.version };
 }
 

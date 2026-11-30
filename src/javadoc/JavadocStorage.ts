@@ -9,7 +9,7 @@ import {type ClassName, outerClassName} from "../utils/Names";
 import {sendCefQuery} from "../cef/cef.ts";
 import {DesktopDirectoryHandle} from "../cef/DesktopHandles.ts";
 import {IS_DESKTOP_APP} from "../site.ts";
-import type {JavadocOpenProjectQueryResult} from "../cef/QueryResults.ts";
+import type {SerializedProject} from "../cef/QueryResults.ts";
 
 export type JavadocFormat = "tiny2" | "enigma";
 export const JavadocElementKind = {
@@ -127,7 +127,7 @@ export async function readJavadocDirectory(handle: FileSystemDirectoryHandle): P
     return { kind: "directory", handle, files };
 }
 
-export async function readDesktopJavadocDirectory(result: JavadocOpenProjectQueryResult) : Promise<JavadocDirectorySource> {
+export async function readDesktopJavadocDirectory(result: SerializedProject) : Promise<JavadocDirectorySource> {
     const mappingsBridge = await getBridge();
     const files = new Map<string, string[]>();
     mappingsBridge.beginJavadocDirectory();
