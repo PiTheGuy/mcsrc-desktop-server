@@ -86,7 +86,7 @@ export class DesktopDirectoryHandle implements FileSystemDirectoryHandle {
                 action: "delete",
                 path: path,
                 recursive: options?.recursive || false
-            }) // TODO error checking
+            })
         } catch (error) {
             if (error instanceof QueryFailedError && error.errorCode == QueryErrorCode.FileNotFound) {
                 throw new DOMException(path, "NotFoundError")
